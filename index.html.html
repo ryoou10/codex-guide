@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex 最新公式情報まとめ | OpenAI公式情報のみ</title>
+  <meta name="description" content="OpenAI公式情報のみを参照したCodexの最新まとめ。概要、利用方法、対応クライアント、料金・レート、利用上限、セキュリティ、最新アップデートを整理。" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #0f766e;
+      --accent-2: #134e4a;
+      --soft: #ecfdf5;
+      --warning: #fff7ed;
+      --warning-line: #fed7aa;
+      --code: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef6ff 0%, var(--bg) 280px);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent-2);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 820px;
+      color: #374151;
+      font-size: 18px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meta span {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul, ol {
+      margin: 10px 0 0;
+      padding-left: 1.25em;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .summary-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      margin-right: 6px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .notice {
+      background: var(--warning);
+      border: 1px solid var(--warning-line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .source-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .code {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: #f3f4f6;
+      color: var(--code);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      border-left: 4px solid var(--accent);
+      padding-left: 14px;
+    }
+
+    .timeline-date {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        padding: 26px;
+      }
+
+      .span-4, .span-6, .span-8 {
+        grid-column: span 12;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">OpenAI公式情報のみで作成</div>
+      <h1>Codex 最新公式情報まとめ</h1>
+      <p class="lead">
+        本ページは、OpenAI公式サイト、OpenAI Developers、OpenAI Help Centerに掲載されている情報のみをもとに、Codexの概要、使い方、料金・利用上限、セキュリティ、最新アップデートを整理したものです。非公式ブログ、SNS投稿、個人の体験談、根拠不明の情報は含めていません。
+      </p>
+      <div class="meta">
+        <span>最終確認日：2026年5月24日</span>
+        <span>対象：Codex / Codex app / Codex CLI / Codex web / Codex IDE extension</span>
+        <span>情報源：OpenAI公式のみ</span>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="要点">
+      <article class="card span-4">
+        <h2>結論</h2>
+        <ul class="summary-list">
+          <li>Codexは、OpenAIのソフトウェア開発向けコーディングエージェントです。</li>
+          <li>コード作成、既存コード理解、コードレビュー、バグ修正、PR作成などに使えます。</li>
+          <li>利用面は、Web、デスクトップアプリ、CLI、IDE拡張、GitHub連携に分かれます。</li>
+          <li>料金・上限はプラン、モデル、タスク規模、ローカル/クラウド実行などで変わります。</li>
+        </ul>
+        <p class="source-note">出典：OpenAI Developers「Codex」、OpenAI Help Center「Using Codex with your ChatGPT plan」</p>
+      </article>
+
+      <article class="card span-8">
+        <h2>Codexとは</h2>
+        <p>
+          Codexは、OpenAIが提供する「コードを書く・レビューする・リリースする」ためのAIコーディングエージェントです。OpenAI Developersでは、ソフトウェア開発向けのコーディングエージェントとして説明されており、開発者の意図に合わせたコード生成、複雑な既存コードベースの理解、潜在的なバグ・ロジックエラー・未処理のエッジケースのレビューに対応するとされています。
+        </p>
+        <p>
+          ChatGPTプランとの関係では、OpenAI Help Centerが「Codex is included with ChatGPT Plus, Pro, Business, and Enterprise/Edu plans」と説明しています。また、限定期間中はFreeおよびGoにも含まれ、他プランでは2倍のレート制限が提供されるとされています。
+        </p>
+        <p class="source-note">
+          出典：
+          <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">OpenAI Developers / Codex</a>、
+          <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">OpenAI Help Center / Using Codex with your ChatGPT plan</a>
+        </p>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="利用できる場所">
+      <article class="card span-12">
+        <h2>利用できる主な場所</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>利用面</th>
+              <th>公式説明に基づく内容</th>
+              <th>向いている用途</th>
+              <th>公式ソース</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Codex web</strong></td>
+              <td>クラウド環境でCodexに作業を委任できます。GitHubアカウントを接続し、リポジトリ上のコードを扱い、PRを作成できます。</td>
+              <td>バックグラウンドでの修正、PR作成、複数タスクの並行実行。</td>
+              <td><a href="https://developers.openai.com/codex/cloud" target="_blank" rel="noopener">Codex web</a></td>
+            </tr>
+            <tr>
+              <td><strong>Codex app</strong></td>
+              <td>Codexスレッドを並行して扱えるデスクトップ体験。worktree、automations、Git機能を備えます。macOSとWindowsで利用可能とされています。</td>
+              <td>ローカルプロジェクトを見ながら、複数の作業スレッドを管理する。</td>
+              <td><a href="https://developers.openai.com/codex/app" target="_blank" rel="noopener">Codex app</a></td>
+            </tr>
+            <tr>
+              <td><strong>Codex CLI</strong></td>
+              <td>ターミナルからローカルで実行するコーディングエージェントです。選択したディレクトリ内のコードを読み、変更し、コマンドを実行できます。</td>
+              <td>ターミナル中心の開発、既存リポジトリの修正、ローカルレビュー。</td>
+              <td><a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">Codex CLI</a></td>
+            </tr>
+            <tr>
+              <td><strong>Codex IDE extension</strong></td>
+              <td>VS CodeなどのIDE内でCodexを横並びで使える拡張機能です。Codex Cloudへのタスク委任にも対応します。</td>
+              <td>VS Code、Cursor、Windsurfなどで編集中のコードを見ながら依頼する。</td>
+              <td><a href="https://developers.openai.com/codex/ide" target="_blank" rel="noopener">Codex IDE extension</a></td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Code Review</strong></td>
+              <td>GitHub Pull Requestで<code class="code">@codex review</code>を使うと、CodexがPR差分を確認し、重大な問題を中心にレビューを投稿します。</td>
+              <td>人間のレビュー前に、深刻な問題やリグレッションの検知を追加する。</td>
+              <td><a href="https://developers.openai.com/codex/integrations/github" target="_blank" rel="noopener">Codex code review in GitHub</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="最新アップデート">
+      <article class="card span-6">
+        <h2>最新アップデート</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2026年5月21日</div>
+            <p>
+              Codex appにAppshotsが追加されました。macOSで前面のアプリウィンドウをスクリーンショットと利用可能なテキスト付きでCodexへ送れる機能です。
+            </p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026年5月21日</div>
+            <p>
+              Goal modeが実験機能ではなくなり、Codex app、IDE extension、CLIで利用可能になりました。長時間の目標達成型タスクに使う機能として説明されています。
+            </p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026年5月21日</div>
+            <p>
+              Codex CLI 0.133.0では、Goalsがデフォルト有効化され、進行状況の追跡、remote-control、権限プロファイル、プラグイン検出、ライフサイクルイベントなどが更新されています。
+            </p>
+          </div>
+        </div>
+        <p class="source-note">
+          出典：<a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener">OpenAI Developers / Codex changelog</a>
+        </p>
+      </article>
+
+      <article class="card span-6">
+        <h2>利用上限・レートの考え方</h2>
+        <p>
+          Codexの利用上限は、プラン、使用モデル、コーディングタスクの規模・複雑さ、ローカル実行かクラウド実行かによって変わります。小さなスクリプトや簡単な関数は使用量が少なく、大きなコードベースや長時間タスク、広いコンテキストを必要とするセッションはより多く消費します。
+        </p>
+        <p>
+          2026年4月2日以降、Codexの料金体系はメッセージ単位ではなく、APIトークン使用量に沿った形式へ更新されました。2026年4月23日には、Edu、Health、Gov、ChatGPT for Teachersを含む既存のすべてのChatGPT Enterpriseプランにもこの更新が適用されたと説明されています。
+        </p>
+        <p class="source-note">
+          出典：
+          <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">Using Codex with your ChatGPT plan</a>、
+          <a href="https://help.openai.com/en/articles/20001106-codex-rate-card" target="_blank" rel="noopener">Codex rate card</a>
+        </p>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="料金とクレジット">
+      <article class="card span-12">
+        <h2>公式レート表：100万トークンあたりのクレジット</h2>
+        <p>
+          OpenAI Help Centerの「Codex rate card」では、Codexの使用量は入力トークン、キャッシュされた入力トークン、出力トークンの組み合わせに応じてクレジット計算されると説明されています。以下は公式レート表に掲載されている値です。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>モデル</th>
+              <th>入力トークン</th>
+              <th>キャッシュ入力トークン</th>
+              <th>出力トークン</th>
+              <th>備考</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GPT-5.5</td>
+              <td>125 credits</td>
+              <td>12.50 credits</td>
+              <td>750 credits</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>GPT-5.4</td>
+              <td>62.50 credits</td>
+              <td>6.250 credits</td>
+              <td>375 credits</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>GPT-5.4-Mini</td>
+              <td>18.75 credits</td>
+              <td>1.875 credits</td>
+              <td>113 credits</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>GPT-5.3-Codex</td>
+              <td>43.75 credits</td>
+              <td>4.375 credits</td>
+              <td>350 credits</td>
+              <td>コードレビューはGPT-5.3-Codexを使用</td>
+            </tr>
+            <tr>
+              <td>GPT-5.2</td>
+              <td>43.75 credits</td>
+              <td>4.375 credits</td>
+              <td>350 credits</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>GPT-5.3-Codex-Spark</td>
+              <td>Research preview</td>
+              <td>Research preview</td>
+              <td>Research preview</td>
+              <td>クレジットレートは未確定</td>
+            </tr>
+            <tr>
+              <td>GPT-Image-2.0（image）</td>
+              <td>200 credits</td>
+              <td>50 credits</td>
+              <td>750 credits</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>GPT-Image-2.0（text）</td>
+              <td>125 credits</td>
+              <td>31.25 credits</td>
+              <td>250 credits</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="notice" style="margin-top:18px;">
+          <strong>注意：</strong>
+          高速モードは対応モデルでクレジット消費率が高くなります。実際の消費量は、入力、キャッシュ入力、出力、モデル、タスク内容で変動します。残りの利用量やクレジットは、公式にはCodex Settings &gt; Usageで確認するとされています。
+        </div>
+
+        <p class="source-note" style="margin-top:14px;">
+          出典：
+          <a href="https://help.openai.com/en/articles/20001106-codex-rate-card" target="_blank" rel="noopener">OpenAI Help Center / Codex rate card</a>、
+          <a href="https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-freegopluspro-sora" target="_blank" rel="noopener">Using Credits for Flexible Usage in ChatGPT</a>
+        </p>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="プラン">
+      <article class="card span-6">
+        <h2>プラン別の公式記載</h2>
+        <p>
+          OpenAI DevelopersのCodex Pricingページでは、CodexはChatGPT Free、Go、Plus、Pro、Business、Edu、Enterpriseプランに含まれると説明されています。PlusではWeb、CLI、IDE extension、iOSでのCodex、クラウド連携、最新モデル、クレジットによる使用量拡張などが記載されています。
+        </p>
+        <p>
+          ProではPlusより高いレート制限が示され、GPT-5.3-Codex-Sparkは研究プレビューとして説明されています。Business、Enterprise/Eduでは管理機能、セキュリティ、監査ログ、使用量監視など、組織向けの項目が説明されています。
+        </p>
+        <p class="source-note">
+          出典：<a href="https://developers.openai.com/codex/pricing" target="_blank" rel="noopener">OpenAI Developers / Codex Pricing</a>
+        </p>
+      </article>
+
+      <article class="card span-6">
+        <h2>クレジットの扱い</h2>
+        <p>
+          OpenAI Help Centerでは、PlusおよびProユーザーがCodexの利用上限に達した場合、クレジット追加オプションが表示される場合があると説明されています。購入したクレジットは、対応機能でプラン内上限を超えた使用に充てられます。
+        </p>
+        <p>
+          クレジット残高や最近の使用量は、ChatGPT webのCodex Settings &gt; Usage Dashboardで確認できるとされています。クレジットは購入から12か月有効で、未使用分は有効期限後に失効し、繰り越されません。
+        </p>
+        <p class="source-note">
+          出典：<a href="https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-freegopluspro-sora" target="_blank" rel="noopener">OpenAI Help Center / Using Credits for Flexible Usage</a>
+        </p>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="セキュリティと管理">
+      <article class="card span-6">
+        <h2>セキュリティ関連：Codex Security</h2>
+        <p>
+          Codex Securityは研究プレビューとして提供され、コード内の脆弱性の特定、検証、修正支援を目的とする機能です。GitHubリポジトリへ接続し、コードベース固有の脅威モデルを作成し、リポジトリ履歴をスキャンし、隔離環境で潜在的な脆弱性を検証し、人間がレビューできる修正案を提示すると説明されています。
+        </p>
+        <p>
+          重要な点として、Codex Securityのパッチは自動的にコードを変更せず、人間のレビュー対象として提示され、通常のワークフローでPull Requestにできます。
+        </p>
+        <p class="source-note">
+          出典：<a href="https://help.openai.com/en/articles/20001107-codex-security" target="_blank" rel="noopener">OpenAI Help Center / Codex Security</a>
+        </p>
+      </article>
+
+      <article class="card span-6">
+        <h2>データ・管理コントロール</h2>
+        <p>
+          OpenAI Help Centerでは、ChatGPTのトレーニングデータ設定が、Codexを通じて処理されたコンテンツがOpenAIモデル改善に使用されるかどうかにも適用されると説明されています。CodexとChatGPTの会話は分離されていますが、一部の設定や接続サービスは引き継がれる場合があります。
+        </p>
+        <p>
+          Enterprise関連では、RBAC、Compliance API、監査ログ、使用量監視、データ保持、データレジデンシーなどの管理項目が公式ページで説明されています。
+        </p>
+        <p class="source-note">
+          出典：
+          <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">Using Codex with your ChatGPT plan</a>、
+          <a href="https://developers.openai.com/codex/pricing" target="_blank" rel="noopener">Codex Pricing</a>
+        </p>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="実務での使い分け">
+      <article class="card span-12">
+        <h2>公式情報から整理した使い分け</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>やりたいこと</th>
+              <th>選ぶ候補</th>
+              <th>理由</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ブラウザ上でリポジトリ修正を任せ、PRまで進めたい</td>
+              <td>Codex web / Codex Cloud</td>
+              <td>クラウド環境でタスクを実行し、GitHub接続・PR作成が説明されているため。</td>
+            </tr>
+            <tr>
+              <td>MacやWindows上で複数作業を並行管理したい</td>
+              <td>Codex app</td>
+              <td>並行スレッド、worktree、Git機能、automationsが説明されているため。</td>
+            </tr>
+            <tr>
+              <td>ターミナルでローカルコードを直接扱いたい</td>
+              <td>Codex CLI</td>
+              <td>選択したディレクトリ内でコードの読み取り、変更、コマンド実行ができると説明されているため。</td>
+            </tr>
+            <tr>
+              <td>VS CodeなどのIDEで編集中の文脈を使いたい</td>
+              <td>Codex IDE extension</td>
+              <td>IDE内でCodexを横並びで使い、Codex Cloudへ委任できると説明されているため。</td>
+            </tr>
+            <tr>
+              <td>GitHub PRの重大な問題を追加チェックしたい</td>
+              <td>Codex code review in GitHub</td>
+              <td>Pull Request差分をレビューし、重大な問題を中心にコメントすると説明されているため。</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="成熟度">
+      <article class="card span-6">
+        <h2>機能の成熟度ラベル</h2>
+        <p>
+          Codexの一部機能には成熟度ラベルが付くとされています。公式ドキュメントでは、以下のように整理されています。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>ラベル</th>
+              <th>意味</th>
+              <th>利用判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Under development</td>
+              <td>利用準備ができていない</td>
+              <td>使わない</td>
+            </tr>
+            <tr>
+              <td>Experimental</td>
+              <td>不安定で変更・削除される可能性あり</td>
+              <td>自己責任で利用</td>
+            </tr>
+            <tr>
+              <td>Beta</td>
+              <td>広範なテストに対応、ただし変更の可能性あり</td>
+              <td>評価・パイロットに利用可能</td>
+            </tr>
+            <tr>
+              <td>Stable</td>
+              <td>十分にサポート、文書化され、広範な利用に対応</td>
+              <td>本番利用に適する</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="source-note">
+          出典：<a href="https://developers.openai.com/codex/feature-maturity" target="_blank" rel="noopener">OpenAI Developers / Feature Maturity</a>
+        </p>
+      </article>
+
+      <article class="card span-6">
+        <h2>このHTMLで除外した情報</h2>
+        <ul>
+          <li>非公式ブログ、個人ブログ、SNS投稿、YouTube解説の内容</li>
+          <li>「体感では何回使える」など、アカウントや時期で変わる未検証情報</li>
+          <li>OpenAI公式ページに記載のない裏技・制限回避策</li>
+          <li>公式情報から確認できない日本国内限定の提供可否やキャンペーン内容</li>
+          <li>将来予定の断定表現。公式が「coming soon」「research preview」としているものは、その表現に留める</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="公式ソース">
+      <article class="card span-12">
+        <h2>参照した公式ソース</h2>
+        <ol>
+          <li><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">OpenAI Developers / Codex</a></li>
+          <li><a href="https://developers.openai.com/codex/app" target="_blank" rel="noopener">OpenAI Developers / Codex app</a></li>
+          <li><a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">OpenAI Developers / Codex CLI</a></li>
+          <li><a href="https://developers.openai.com/codex/cloud" target="_blank" rel="noopener">OpenAI Developers / Codex web</a></li>
+          <li><a href="https://developers.openai.com/codex/ide" target="_blank" rel="noopener">OpenAI Developers / Codex IDE extension</a></li>
+          <li><a href="https://developers.openai.com/codex/integrations/github" target="_blank" rel="noopener">OpenAI Developers / Codex code review in GitHub</a></li>
+          <li><a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener">OpenAI Developers / Codex changelog</a></li>
+          <li><a href="https://developers.openai.com/codex/pricing" target="_blank" rel="noopener">OpenAI Developers / Codex Pricing</a></li>
+          <li><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">OpenAI Help Center / Using Codex with your ChatGPT plan</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001106-codex-rate-card" target="_blank" rel="noopener">OpenAI Help Center / Codex rate card</a></li>
+          <li><a href="https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-freegopluspro-sora" target="_blank" rel="noopener">OpenAI Help Center / Using Credits for Flexible Usage</a></li>
+          <li><a href="https://help.openai.com/en/articles/20001107-codex-security" target="_blank" rel="noopener">OpenAI Help Center / Codex Security</a></li>
+          <li><a href="https://developers.openai.com/codex/feature-maturity" target="_blank" rel="noopener">OpenAI Developers / Feature Maturity</a></li>
+        </ol>
+      </article>
+    </section>
+
+    <p class="footer">
+      作成方針：OpenAI公式情報のみを使用。根拠不明の情報、非公式の推測、個人の体験談は含めていません。
+    </p>
+  </main>
+</body>
+</html>
